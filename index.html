@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Shopify Product CSV SEO Validator | Bulk Meta Checker</title>
+  <meta name="description" content="Validate your Shopify product CSV for meta titles, descriptions, and URL slugs. Improve SEO rankings with one click — no upload required.">
+  <meta name="keywords" content="shopify csv seo, product csv validator, shopify meta title checker, csv seo tool, shopify bulk seo">
+  <meta name="author" content="CSV SEO Validator">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://csvseovalidator.example.com/">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f6f9fc;
+      color: #1a1e24;
+      padding: 1.5rem 1rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.08);
+      padding: 2rem 1.5rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(145deg, #0b2b3b, #1e5266);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .subhead {
+      font-size: 1.1rem;
+      color: #3a4b5c;
+      max-width: 650px;
+      margin: 0 auto 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e7f0f5;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1e5266;
+      margin-top: 0.5rem;
+    }
+
+    .tool-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2eaf1;
+      border-radius: 24px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #0b2b3b;
+    }
+
+    .icon-badge {
+      background: #dceaf2;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .csv-input-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .file-label {
+      background: #1e5266;
+      color: white;
+      padding: 0.7rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: inline-block;
+      border: none;
+    }
+
+    .file-label:hover {
+      background: #0b2b3b;
+    }
+
+    .file-label input {
+      display: none;
+    }
+
+    .sample-btn {
+      background: transparent;
+      border: 1px solid #b6cddb;
+      color: #1e5266;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+
+    .sample-btn:hover {
+      background: #eef5f9;
+      border-color: #1e5266;
+    }
+
+    .status-badge {
+      font-size: 0.85rem;
+      color: #2c5f73;
+      background: #eaf2f8;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      margin-left: auto;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 1.5rem 0 0.5rem;
+      border-radius: 18px;
+      border: 1px solid #e2eaf1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 600px;
+    }
+
+    th {
+      background: #f2f7fb;
+      color: #0b2b3b;
+      font-weight: 600;
+      padding: 0.9rem 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid #d6e2ec;
+    }
+
+    td {
+      padding: 0.8rem;
+      border-bottom: 1px solid #eaf0f6;
+      vertical-align: top;
+    }
+
+    .issue-badge {
+      display: inline-block;
+      background: #fce9e9;
+      color: #b13a3a;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+      margin-right: 0.3rem;
+      margin-bottom: 0.2rem;
+      white-space: nowrap;
+    }
+
+    .issue-badge.ok {
+      background: #e1f3e6;
+      color: #1e6f3f;
+    }
+
+    .summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.2rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed #d0dfea;
+    }
+
+    .summary-item {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .summary-item span {
+      font-weight: 700;
+      color: #0b2b3b;
+    }
+
+    .placeholder-ad {
+      background: #f2f7fb;
+      border-radius: 18px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border: 1px solid #dce8f0;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    .placeholder-ad .ad-text {
+      font-size: 0.9rem;
+      color: #1e3b4a;
+    }
+
+    .placeholder-ad .ad-cta {
+      background: #ffffff;
+      border: 1px solid #b6cddb;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      color: #1e5266;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+
+    .affiliate-section {
+      background: #fafdff;
+      border-radius: 20px;
+      padding: 1.5rem;
+      border: 1px solid #e2eaf1;
+      margin-top: 1.5rem;
+    }
+
+    .affiliate-section h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      color: #0b2b3b;
+    }
+
+    .affiliate-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      list-style: none;
+    }
+
+    .affiliate-list li a {
+      background: #eef5f9;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      color: #1e5266;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-block;
+      border: 1px solid transparent;
+      transition: 0.1s;
+    }
+
+    .affiliate-list li a:hover {
+      border-color: #1e5266;
+      background: white;
+    }
+
+    .privacy-note {
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: #5b6f7e;
+      background: #f0f5fa;
+      padding: 0.8rem 1.2rem;
+      border-radius: 60px;
+      text-align: center;
+      border: 1px solid #dce8f0;
+    }
+
+    .footer-meta {
+      margin-top: 1rem;
+      text-align: center;
+      color: #6b7f8e;
+      font-size: 0.75rem;
+    }
+
+    button:focus-visible, .file-label:focus-visible, .sample-btn:focus-visible {
+      outline: 3px solid #80b5d0;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 1.2rem 0.8rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .card {
+        padding: 1.2rem 1rem;
+      }
+      .csv-input-area {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .sample-btn, .file-label {
+        text-align: center;
+      }
+      .summary-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🔍 Shopify CSV SEO Validator</h1>
+    <div class="subhead">Paste your product CSV or upload a file. Instantly detect missing or weak meta titles, descriptions, and URL slugs.</div>
+    <div class="badge">⚡ bulk SEO check · no upload to server</div>
+  </header>
+
+  <div class="tool-grid">
+    <!-- MAIN TOOL CARD -->
+    <div class="card">
+      <div class="card-header">
+        <span class="icon-badge">📄</span>
+        <h2>Validate your CSV</h2>
+        <span class="status-badge" id="rowCountBadge">0 products</span>
+      </div>
+
+      <div class="csv-input-area">
+        <label class="file-label" tabindex="0">
+          📁 Choose CSV file
+          <input type="file" id="csvFileInput" accept=".csv, text/csv">
+        </label>
+        <button class="sample-btn" id="loadSampleBtn">⬇️ Load sample CSV</button>
+        <span style="font-size:0.85rem; color:#3a5a6e;">or paste below</span>
+      </div>
+
+      <textarea id="csvTextArea" rows="5" placeholder="Paste CSV content here (including header row). Required columns: Title, Meta Title, Meta Description, URL Handle (or similar)." style="width:100%; padding:0.9rem; border:1px solid #d6e2ec; border-radius:20px; font-family:monospace; font-size:0.85rem; resize:vertical; background:#fafdff;">Title,Meta Title,Meta Description,URL Handle
+"Classic T-Shirt","","","classic-tee"
+"Denim Jacket","Denim Jacket | Shop","","denim-jacket"
+"Running Shoes","","Lightweight running shoes","running-shoes"
+"Wool Scarf","Warm Wool Scarf","Premium wool scarf, soft and cozy",""
+"Leather Belt","Leather Belt","","leather-belt-2024"
+"","","",""</textarea>
+
+      <div style="margin-top: 0.8rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
+        <button id="validateBtn" style="background:#1e5266; color:white; border:none; padding:0.7rem 2rem; border-radius:60px; font-weight:600; cursor:pointer;">✅ Validate SEO</button>
+        <button id="clearBtn" style="background:transparent; border:1px solid #b6cddb; padding:0.7rem 1.5rem; border-radius:60px; cursor:pointer; color:#1e3b4a;">Clear</button>
+      </div>
+
+      <!-- Results table -->
+      <div class="table-wrapper" id="resultsWrapper" style="display:none;">
+        <table id="resultsTable">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Meta Title</th>
+              <th>Meta Desc</th>
+              <th>URL Handle</th>
+              <th>Issues</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="summaryArea" class="summary-row" style="display:none;">
+        <div class="summary-item">✅ <span id="okCount">0</span> valid · ⚠️ <span id="issueCount">0</span> issues</div>
+        <div class="summary-item">📊 <span id="totalChecked">0</span> products scanned</div>
+      </div>
+
+      <!-- visible ad placeholder (non-intrusive) -->
+      <div class="placeholder-ad">
+        <span class="ad-text">📢 <strong>Shopify SEO App</strong> — Bulk optimize meta fields &amp; more. 14‑day free trial.</span>
+        <a href="#" class="ad-cta" onclick="reportEvent('ad_click', {ad:'shopify_seo_app'}); return false;">Learn more</a>
+      </div>
+    </div>
+
+    <!-- Affiliate / resource section -->
+    <div class="affiliate-section">
+      <h3>📘 Recommended resources for Shopify sellers</h3>
+      <ul class="affiliate-list">
+        <li><a href="#" onclick="reportEvent('affiliate_click', {resource:'seo_guide'}); return false;">SEO meta guide</a></li>
+        <li><a href="#" onclick="reportEvent('affiliate_click', {resource:'bulk_editor'}); return false;">Bulk editor tool</a></li>
+        <li><a href="#" onclick="reportEvent('affiliate_click', {resource:'csv_template'}); return false;">CSV template</a></li>
+        <li><a href="#" onclick="reportEvent('affiliate_click', {resource:'shopify_help'}); return false;">Shopify help</a></li>
+      </ul>
+    </div>
+
+    <!-- privacy note -->
+    <div class="privacy-note">
+      🔒 Privacy: Events may be counted anonymously for product improvement. No credentials collected, no hidden tracking.
+    </div>
+    <div class="footer-meta">
+      shopify csv seo · product csv validator · meta title checker
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- reporting ----------
+    window.reportEvent = function(name, payload) {
+      const endpoint = window.ORGANISM_METRICS_ENDPOINT;
+      if (endpoint && typeof endpoint === 'string' && endpoint.startsWith('http')) {
+        try {
+          const body = JSON.stringify({ event: name, payload: payload || {}, ts: Date.now() });
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(endpoint, body);
+          } else {
+            fetch(endpoint, { method: 'POST', body: body, keepalive: true, mode: 'cors' }).catch(()=>{});
+          }
+        } catch (e) { /* silent */ }
+      }
+    };
+
+    // ---------- DOM refs ----------
+    const csvFileInput = document.getElementById('csvFileInput');
+    const csvTextArea = document.getElementById('csvTextArea');
+    const validateBtn = document.getElementById('validateBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const loadSampleBtn = document.getElementById('loadSampleBtn');
+    const resultsWrapper = document.getElementById('resultsWrapper');
+    const tableBody = document.getElementById('tableBody');
+    const summaryArea = document.getElementById('summaryArea');
+    const okCount = document.getElementById('okCount');
+    const issueCount = document.getElementById('issueCount');
+    const totalChecked = document.getElementById('totalChecked');
+    const rowCountBadge = document.getElementById('rowCountBadge');
+
+    // ---------- helpers ----------
+    function parseCSV(text) {
+      const lines = text.split(/\r?\n/).filter(line => line.trim() !== '');
+      if (lines.length < 1) return { headers: [], rows: [] };
+      const headers = parseCSVLine(lines[0]);
+      const rows = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cells = parseCSVLine(lines[i]);
+        if (cells.length === 0) continue;
+        const row = {};
+        headers.forEach((h, idx) => {
+          row[h.trim().toLowerCase()] = (cells[idx] !== undefined ? cells[idx].trim() : '');
+        });
+        rows.push(row);
+      }
+      return { headers, rows };
+    }
+
+    function parseCSVLine(line) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && i + 1 < line.length && line[i+1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          result.push(current);
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current);
+      return result;
+    }
+
+    // normalize column names (handle variations)
+    function normalizeHeaders(headers) {
+      const mapping = {
+        'title': 'title',
+        'meta title': 'meta title',
+        'meta_title': 'meta title',
+        'metatitle': 'meta title',
+        'meta description': 'meta description',
+        'meta_description': 'meta description',
+        'metadescription': 'meta description',
+        'metadesc': 'meta description',
+        'url handle': 'url handle',
+        'url_handle': 'url handle',
+        'handle': 'url handle',
+        'slug': 'url handle'
+      };
+      const normalized = {};
+      headers.forEach(h => {
+        const key = h.trim().toLowerCase();
+        if (mapping[key]) {
+          normalized[mapping[key]] = h.trim();
+        } else {
+          // try partial match
+          if (key.includes('title') && !normalized['meta title']) normalized['meta title'] = h.trim();
+          else if (key.includes('description') && !normalized['meta description']) normalized['meta description'] = h.trim();
+          else if (key.includes('handle') || key.includes('slug') || key.includes('url')) {
+            if (!normalized['url handle']) normalized['url handle'] = h.trim();
+          } else if (key === 'title' || key.includes('product')) {
+            if (!normalized['title']) normalized['title'] = h.trim();
+          }
+        }
+      });
+      return normalized;
+    }
+
+    function validateRow(row, colMap) {
+      const issues = [];
+      const title = row[colMap['title']] || '';
+      const metaTitle = row[colMap['meta title']] || '';
+      const metaDesc = row[colMap['meta description']] || '';
+      const urlHandle = row[colMap['url handle']] || '';
+
+      if (!title) issues.push('missing title');
+      if (!metaTitle) issues.push('missing meta title');
+      else if (metaTitle.length < 10 || metaTitle.length > 70) issues.push('meta title length ' + metaTitle.length);
+      if (!metaDesc) issues.push('missing meta desc');
+      else if (metaDesc.length < 50 || metaDesc.length > 160) issues.push('meta desc length ' + metaDesc.length);
+      if (!urlHandle) issues.push('missing URL handle');
+      else if (!/^[a-z0-9\-]+$/.test(urlHandle)) issues.push('invalid handle chars');
+
+      return {
+        title: title || '(empty)',
+        metaTitle: metaTitle || '—',
+        metaDesc: metaDesc || '—',
+        urlHandle: urlHandle || '—',
+        issues: issues,
+        isValid: issues.length === 0
+      };
+    }
+
+    function renderResults(rows, colMap) {
+      if (!colMap || !colMap['title']) {
+        alert('CSV must contain a Title column (or similar).');
+        reportEvent('validation_error', { reason: 'missing_title_column' });
+        return;
+      }
+
+      const results = rows.map(row => validateRow(row, colMap));
+      tableBody.innerHTML = '';
+      let ok = 0, issues = 0;
+
+      results.forEach(r => {
+        const tr = document.createElement('tr');
+        const issuesHtml = r.issues.length ? r.issues.map(i => `<span class="issue-badge">${i}</span>`).join('') : '<span class="issue-badge ok">✅ ok</span>';
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(r.title)}</strong></td>
+          <td>${escapeHtml(r.metaTitle)}</td>
+          <td>${escapeHtml(r.metaDesc)}</td>
+          <td>${escapeHtml(r.urlHandle)}</td>
+          <td>${issuesHtml}</td>
+        `;
+        tableBody.appendChild(tr);
+        if (r.isValid) ok++; else issues++;
+      });
+
+      okCount.textContent = ok;
+      issueCount.textContent = issues;
+      totalChecked.textContent = results.length;
+      rowCountBadge.textContent = results.length + ' products';
+      resultsWrapper.style.display = 'block';
+      summaryArea.style.display = 'flex';
+      reportEvent('validation_complete', { total: results.length, valid: ok, issues: issues });
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return String(text).replace(/[&<>"]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        if (m === '"') return '&quot;';
+        return m;
+      });
+    }
+
+    function runValidationFromText(csvText) {
+      const parsed = parseCSV(csvText);
+      if (parsed.rows.length === 0) {
+        alert('No product rows found. Make sure CSV has data.');
+        reportEvent('validation_empty', {});
+        return;
+      }
+      const colMap = normalizeHeaders(parsed.headers);
+      if (!colMap['title']) {
+        alert('Could not detect a "Title" column. Please ensure your CSV includes a title column (e.g. Title, Product Title).');
+        reportEvent('validation_error', { reason: 'title_column_not_found' });
+        return;
+      }
+      renderResults(parsed.rows, colMap);
+    }
+
+    // ---------- event handlers ----------
+    validateBtn.addEventListener('click', function() {
+      const text = csvTextArea.value.trim();
+      if (!text) {
+        alert('Please paste CSV content or load a file.');
+        return;
+      }
+      runValidationFromText(text);
+    });
+
+    clearBtn.addEventListener('click', function() {
+      csvTextArea.value = '';
+      resultsWrapper.style.display = 'none';
+      summaryArea.style.display = 'none';
+      rowCountBadge.textContent = '0 products';
+      tableBody.innerHTML = '';
+      csvFileInput.value = '';
+    });
+
+    csvFileInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        csvTextArea.value = ev.target.result;
+        reportEvent('file_loaded', { filename: file.name, size: file.size });
+        // optionally auto-validate? we let user click validate.
+      };
+      reader.readAsText(file);
+    });
+
+    loadSampleBtn.addEventListener('click', function() {
+      const sample = `Title,Meta Title,Meta Description,URL Handle
+"Classic T-Shirt","","","classic-tee"
+"Denim Jacket","Denim Jacket | Shop","","denim-jacket"
+"Running Shoes","","Lightweight running shoes","running-shoes"
+"Wool Scarf","Warm Wool Scarf","Premium wool scarf, soft and cozy",""
+"Leather Belt","Leather Belt","","leather-belt-2024"
+"","","",""
+"Canvas Sneakers","Canvas Sneakers | Sale","Comfortable canvas sneakers for daily wear","canvas-sneakers-2025"
+"Winter Hat","Winter Hat","","winter-hat"`;
+      csvTextArea.value = sample;
+      reportEvent('sample_loaded', {});
+      // auto-run validation for convenience
+      runValidationFromText(sample);
+    });
+
+    // initial sample auto-load? we'll show sample but not auto-validate (user can click validate)
+    // but we can prefill sample for demo
+    window.addEventListener('DOMContentLoaded', function() {
+      // prefill sample text for demonstration
+      const sample = `Title,Meta Title,Meta Description,URL Handle
+"Classic T-Shirt","","","classic-tee"
+"Denim Jacket","Denim Jacket | Shop","","denim-jacket"
+"Running Shoes","","Lightweight running shoes","running-shoes"
+"Wool Scarf","Warm Wool Scarf","Premium wool scarf, soft and cozy",""
+"Leather Belt","Leather Belt","","leather-belt-2024"
+"","","",""
+"Canvas Sneakers","Canvas Sneakers | Sale","Comfortable canvas sneakers for daily wear","canvas-sneakers-2025"
+"Winter Hat","Winter Hat","","winter-hat"`;
+      csvTextArea.value = sample;
+      rowCountBadge.textContent = '0 products';
+      // optionally auto-validate? we leave it to user, but we can run to show it works.
+      // we will run validation on load to show the tool works immediately.
+      runValidationFromText(sample);
+    });
+
+    // additional reporting for ad/resource clicks already handled inline.
+    // Also report page view
+    reportEvent('page_view', { tool: 'shopify_csv_seo_validator' });
+  })();
+</script>
+</body>
+</html>
