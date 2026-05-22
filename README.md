@@ -1,0 +1,1 @@
+# do-shopify-product-csv-seo-validator
